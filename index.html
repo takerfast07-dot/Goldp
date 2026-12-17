@@ -1,0 +1,1468 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Gold Mine Program Hub | Asset-Backed &amp; Venture Yield Platform</title>
+  <!-- Tailwind CSS CDN for responsive styling -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Inter Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            slate: {
+              950: '#070B14',
+              900: '#0D1322',
+              850: '#131C31',
+              800: '#1E293B',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Rich dark gold-coins textured background (#090704) */
+    body {
+      background-color: #090704;
+      background-image:
+        radial-gradient(circle at 18% 12%, rgba(245, 158, 11, 0.14), transparent 36%),
+        radial-gradient(circle at 82% 24%, rgba(217, 119, 6, 0.12), transparent 38%),
+        radial-gradient(circle at 50% 80%, rgba(251, 191, 36, 0.10), transparent 45%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cdefs%3E%3CradialGradient id='coin' cx='35%25' cy='35%25' r='65%25'%3E%3Cstop offset='0%25' stop-color='%23FDE047' stop-opacity='0.22'/%3E%3Cstop offset='55%25' stop-color='%23F59E0B' stop-opacity='0.14'/%3E%3Cstop offset='100%25' stop-color='%2378350F' stop-opacity='0.06'/%3E%3C/radialGradient%3E%3C/defs%3E%3Cg fill='none'%3E%3Ccircle cx='30' cy='32' r='16' fill='url(%23coin)' stroke='%23F59E0B' stroke-opacity='0.18' stroke-width='1.5'/%3E%3Ccircle cx='30' cy='32' r='11.5' stroke='%23FDE047' stroke-opacity='0.16' stroke-width='1' stroke-dasharray='2 2'/%3E%3Ccircle cx='88' cy='26' r='12' fill='url(%23coin)' stroke='%23F59E0B' stroke-opacity='0.15' stroke-width='1.2'/%3E%3Ccircle cx='88' cy='26' r='8.5' stroke='%23FDE047' stroke-opacity='0.13' stroke-width='0.9'/%3E%3Ccircle cx='66' cy='86' r='19' fill='url(%23coin)' stroke='%23F59E0B' stroke-opacity='0.17' stroke-width='1.5'/%3E%3Ccircle cx='66' cy='86' r='13.5' stroke='%23FDE047' stroke-opacity='0.15' stroke-width='1' stroke-dasharray='2.5 2'/%3E%3Ccircle cx='18' cy='96' r='10' fill='url(%23coin)' stroke='%23D97706' stroke-opacity='0.14' stroke-width='1'/%3E%3Ccircle cx='106' cy='98' r='13' fill='url(%23coin)' stroke='%23F59E0B' stroke-opacity='0.15' stroke-width='1.2'/%3E%3C/g%3E%3C/svg%3E");
+      background-attachment: fixed;
+      background-size: auto, auto, auto, 120px 120px;
+      color: #F8FAFC;
+      font-family: 'Inter', sans-serif;
+    }
+
+    /* Gold gradient accent text */
+    .gold-gradient-text {
+      background: linear-gradient(135deg, #FDE047 0%, #F59E0B 50%, #D97706 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* Subtle amber card glow */
+    .gold-glow {
+      box-shadow: 0 0 38px rgba(245, 158, 11, 0.14);
+    }
+
+    /* Dotted hero backdrop layered over gold coins */
+    .hero-grid {
+      background-image: radial-gradient(rgba(251, 191, 36, 0.12) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+
+    /* Realistic Gold Coin + Mining Axe Logo Badge */
+    .realistic-logo-badge {
+      background: radial-gradient(circle at 30% 25%, #FEF08A 0%, #F59E0B 40%, #92400E 85%, #451A03 100%);
+      box-shadow: 0 0 0 2px rgba(251, 191, 36, 0.45), 0 6px 18px rgba(245, 158, 11, 0.35), inset 0 2px 4px rgba(255, 255, 255, 0.55);
+    }
+
+    /* Custom range slider styling */
+    input[type=range] {
+      -webkit-appearance: none;
+      appearance: none;
+      background: transparent;
+    }
+
+    input[type=range]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 18px;
+      width: 18px;
+      border-radius: 50%;
+      background: #F59E0B;
+      cursor: pointer;
+      margin-top: -6px;
+      box-shadow: 0 0 10px rgba(245, 158, 11, 0.6);
+    }
+
+    input[type=range]::-webkit-slider-runnable-track {
+      width: 100%;
+      height: 6px;
+      cursor: pointer;
+      background: #1E293B;
+      border-radius: 999px;
+    }
+
+    input[type=range]::-moz-range-track {
+      width: 100%;
+      height: 6px;
+      cursor: pointer;
+      background: #1E293B;
+      border-radius: 999px;
+    }
+
+    input[type=range]::-moz-range-thumb {
+      height: 18px;
+      width: 18px;
+      border: none;
+      border-radius: 50%;
+      background: #F59E0B;
+      cursor: pointer;
+      box-shadow: 0 0 10px rgba(245, 158, 11, 0.6);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-amber-500/30 selection:text-amber-200 overflow-x-hidden">
+
+  <!-- Cancellable Pop-Up Notification Modal for Locked Balance & Withdrawal -->
+  <div id="locked-feature-popup-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-slate-950 border border-amber-500/45 rounded-2xl max-w-md w-full p-6 space-y-4 shadow-2xl">
+      <div class="flex items-start justify-between gap-3 border-b border-slate-800 pb-3">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-amber-500/20 border border-amber-400/40 flex items-center justify-center text-amber-300 shrink-0">
+            <i data-lucide="bell-ring" class="w-4 h-4"></i>
+          </div>
+          <div>
+            <span class="text-[11px] uppercase tracking-wider text-amber-400 font-bold">Notification</span>
+            <h3 id="popup-locked-title" class="text-base font-extrabold text-white">Deposit Required First</h3>
+          </div>
+        </div>
+        <button type="button" onclick="closeLockedFeaturePopup()" class="px-2.5 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-300 hover:text-white text-xs font-semibold flex items-center gap-1 cursor-pointer" aria-label="Cancel notification">
+          <i data-lucide="x" class="w-3.5 h-3.5"></i>
+          <span>Cancel</span>
+        </button>
+      </div>
+      <p id="popup-locked-message" class="text-xs sm:text-sm text-slate-200 leading-relaxed">
+        Your balance and withdrawal access unlock after your first deposit is recorded. Make a deposit of at least <span class="money-val" data-usd="60">$60</span> in BTC or ETH to continue.
+      </p>
+      <div class="flex items-center justify-end gap-2.5 pt-1">
+        <button type="button" onclick="closeLockedFeaturePopup()" class="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-200 font-semibold text-xs cursor-pointer">
+          Cancel
+        </button>
+        <button type="button" onclick="closeLockedFeaturePopup(); requireAuth(() => openDepositModal('starter'));" class="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs cursor-pointer">
+          Make First Deposit
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="fixed bottom-24 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Cancellable Balance & Withdraw Profit Deposit-Required Notice -->
+  <div id="deposit-required-notice" class="hidden fixed top-36 left-1/2 -translate-x-1/2 z-50 w-[94%] max-w-xl bg-slate-950/95 border border-rose-500/45 rounded-2xl p-4 shadow-2xl shadow-rose-500/15 backdrop-blur-md">
+    <div class="flex items-start justify-between gap-3">
+      <div class="flex items-start gap-3">
+        <div class="w-9 h-9 rounded-xl bg-rose-500/15 border border-rose-500/35 flex items-center justify-center text-rose-300 shrink-0 mt-0.5">
+          <i data-lucide="lock" class="w-5 h-5"></i>
+        </div>
+        <div class="text-xs sm:text-sm space-y-1">
+          <div class="font-bold text-rose-300">Balance &amp; Withdraw Profit Locked • Deposit Required First</div>
+          <p class="text-slate-200 leading-relaxed">
+            Your <strong class="text-white">Balance</strong> and <strong class="text-white">Withdraw Profit</strong> options can only be accessed after you record a deposit. Start with at least <strong class="text-amber-300"><span class="money-val" data-usd="60">$60</span></strong> in BTC or ETH to unlock them.
+          </p>
+          <div class="pt-1">
+            <button type="button" onclick="dismissDepositRequiredNotice(); requireAuth(() => openDepositModal('starter'));" class="px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs transition cursor-pointer">
+              Make a Deposit Now
+            </button>
+          </div>
+        </div>
+      </div>
+      <button type="button" onclick="dismissDepositRequiredNotice()" class="px-2.5 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-300 hover:text-white text-xs font-semibold shrink-0 flex items-center gap-1 cursor-pointer">
+        <i data-lucide="x" class="w-3.5 h-3.5"></i>
+        <span>Cancel</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Cancellable 1-Hour Deposit Confirmation Banner -->
+  <div id="one-hour-notice-banner" class="hidden fixed top-20 left-1/2 -translate-x-1/2 z-50 w-[94%] max-w-xl bg-slate-950/95 border border-amber-400/50 rounded-2xl p-4 shadow-2xl shadow-amber-500/20 backdrop-blur-md">
+    <div class="flex items-start justify-between gap-3">
+      <div class="flex items-start gap-3">
+        <div class="w-9 h-9 rounded-xl bg-amber-500/20 border border-amber-400/40 flex items-center justify-center text-amber-300 shrink-0 mt-0.5">
+          <i data-lucide="info" class="w-5 h-5"></i>
+        </div>
+        <div class="text-xs sm:text-sm space-y-1">
+          <div class="font-bold text-amber-300">Deposit Confirmation Notice • Please Wait 1 Hour</div>
+          <p class="text-slate-200 leading-relaxed">
+            Your deposit has been recorded with Permanent ID <span id="banner-tx-id" class="font-mono font-bold text-white bg-slate-900 px-2 py-0.5 rounded border border-amber-500/30"></span>. Please wait <strong class="text-amber-300">1 hour</strong> for deposit confirmation. You will receive an update once verified.
+          </p>
+        </div>
+      </div>
+      <button type="button" onclick="dismissOneHourNotice()" class="px-2.5 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-300 hover:text-white text-xs font-semibold shrink-0 flex items-center gap-1 cursor-pointer">
+        <i data-lucide="x" class="w-3.5 h-3.5"></i>
+        <span>Cancel</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Cancellable 5-Minute Payout Notification Popup -->
+  <div id="payout-popup-card" class="hidden fixed bottom-6 left-4 sm:left-6 z-40 w-[92%] max-w-sm bg-slate-950/95 border border-emerald-500/40 rounded-2xl p-4 shadow-2xl backdrop-blur-md">
+    <div class="flex items-start justify-between gap-2">
+      <div class="flex items-start gap-2.5">
+        <div class="w-8 h-8 rounded-full bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400 shrink-0 mt-0.5">
+          <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+        </div>
+        <div class="text-xs space-y-1">
+          <div class="font-bold text-white">Payout Completed • <span id="payout-investor-name" class="text-emerald-300"></span></div>
+          <p class="text-slate-300 leading-snug">
+            Received <strong id="payout-amount" class="text-amber-300"></strong> from <span id="payout-tier-name" class="text-slate-200"></span> (<span id="payout-asset" class="font-semibold text-indigo-300"></span>).
+          </p>
+          <span class="block text-[10px] text-slate-500">Scheduled Investor Distribution Update</span>
+        </div>
+      </div>
+      <button type="button" onclick="dismissPayoutPopup()" class="px-2 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-300 hover:text-white text-[11px] font-semibold shrink-0 flex items-center gap-1 cursor-pointer">
+        <i data-lucide="x" class="w-3 h-3"></i>
+        <span>Cancel</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Main Sticky Navigation Header -->
+  <header class="sticky top-0 z-40 bg-slate-950/88 backdrop-blur-md border-b border-amber-500/20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-4">
+      <!-- Brand Logo: Realistic Mining Axe & Gold Coin -->
+      <a href="#" class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-full realistic-logo-badge flex items-center justify-center shrink-0 relative overflow-hidden">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-9 h-9" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+            <circle cx="32" cy="32" r="28" fill="url(#coinFace)" stroke="#78350F" stroke-width="2.5"/>
+            <circle cx="32" cy="32" r="22.5" stroke="#FEF08A" stroke-opacity="0.7" stroke-width="1.2" stroke-dasharray="2.5 2"/>
+            <path d="M18 46 L42 22" stroke="#451A03" stroke-width="4.5" stroke-linecap="round"/>
+            <path d="M18 46 L42 22" stroke="#78350F" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M29 16 C36 14 45 19 48 27 C49 29.5 46 31 44.5 29 C41.5 24.5 36.5 21 30.5 20.5 C28 20.2 27 16.8 29 16 Z" fill="#1E293B" stroke="#0F172A" stroke-width="1.2"/>
+            <path d="M31 18 C36 17 42.5 20.5 45 25.5" stroke="#CBD5E1" stroke-width="1.2" stroke-linecap="round"/>
+            <defs>
+              <radialGradient id="coinFace" cx="35%" cy="30%" r="70%">
+                <stop offset="0%" stop-color="#FEF9C3"/>
+                <stop offset="45%" stop-color="#FBBF24"/>
+                <stop offset="85%" stop-color="#D97706"/>
+                <stop offset="100%" stop-color="#92400E"/>
+              </radialGradient>
+            </defs>
+          </svg>
+        </div>
+        <div>
+          <span class="text-sm sm:text-base font-extrabold tracking-tight text-white">The Gold Mine <span class="text-amber-400">Program Hub</span></span>
+          <span class="block text-[11px] text-amber-200/75"><span class="money-val" data-usd="60">$60</span> Minimum Entry • ETH &amp; BTC Deposits</span>
+        </div>
+      </a>
+
+      <!-- Center Public Navigation Links -->
+      <nav id="public-nav-links" aria-label="Primary sections" class="hidden xl:flex items-center gap-5 text-xs font-medium text-slate-200">
+        <a href="#gold-bullion-showcase" class="hover:text-amber-400 transition">Bullion Vault</a>
+        <a href="#deposit-guide" class="hover:text-amber-400 transition">Buy BTC &amp; ETH Guide</a>
+        <a href="#mining-pools" class="hover:text-amber-400 transition">Mining Tiers</a>
+        <a href="#simulator" class="hover:text-amber-400 transition">Yield Simulator</a>
+        <button type="button" onclick="handleBalanceOrWithdrawClick('balance')" class="hover:text-amber-400 transition cursor-pointer">Balance</button>
+        <button type="button" onclick="handleBalanceOrWithdrawClick('withdraw')" class="hover:text-amber-400 transition cursor-pointer">Withdrawal</button>
+        <a href="#transparency" class="hover:text-amber-400 transition">Asset Ledger</a>
+      </nav>
+
+      <!-- Right Controls: Inbox + Currency + Auth (Sign Up / Login / User) + Deposit -->
+      <div class="flex flex-wrap items-center gap-2 sm:gap-2.5">
+        <button type="button" onclick="openInboxModal()" class="relative px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-amber-500/30 text-amber-200 font-semibold text-xs transition flex items-center gap-1.5 cursor-pointer" title="2-Hour Purpose & Open Access Inbox">
+          <span>📥</span>
+          <span>Inbox</span>
+          <span id="inbox-unread-badge" class="px-1.5 py-0.5 rounded-full bg-amber-500 text-slate-950 font-extrabold text-[10px]">1</span>
+        </button>
+
+        <div class="flex items-center bg-slate-950/90 px-2.5 py-1.5 rounded-xl border border-amber-500/25 gap-1.5" title="Select Country / Currency">
+          <i data-lucide="globe" class="w-3.5 h-3.5 text-amber-400 shrink-0"></i>
+          <label for="global-currency-select" class="sr-only">Select Country Currency</label>
+          <select id="global-currency-select" onchange="setCurrency(this.value)" class="bg-transparent text-xs font-semibold text-white focus:outline-none max-w-[155px] sm:max-w-[195px] cursor-pointer"></select>
+        </div>
+
+        <div id="header-auth-logged-out" class="flex items-center gap-2">
+          <button type="button" onclick="openAuthModal('login')" class="px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-100 font-semibold text-xs transition flex items-center gap-1.5 cursor-pointer">
+            <i data-lucide="log-in" class="w-3.5 h-3.5 text-amber-400"></i>
+            <span>Login</span>
+          </button>
+          <button type="button" onclick="openAuthModal('signup')" class="px-3 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-xs transition flex items-center gap-1.5 cursor-pointer">
+            <i data-lucide="mail" class="w-3.5 h-3.5"></i>
+            <span>Gmail Sign Up</span>
+          </button>
+        </div>
+
+        <div id="header-auth-logged-in" class="hidden items-center gap-2">
+          <div class="flex items-center gap-2 bg-slate-900/90 border border-emerald-500/35 px-2.5 py-1.5 rounded-xl text-xs">
+            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+            <span id="header-user-email" class="text-slate-100 font-semibold max-w-[130px] truncate">user@gmail.com</span>
+          </div>
+          <button type="button" onclick="logoutUser()" class="px-2.5 py-2 rounded-xl bg-slate-900 hover:bg-rose-500/20 border border-slate-700 hover:border-rose-500/40 text-slate-300 hover:text-rose-300 text-xs font-semibold transition cursor-pointer" title="Log out">
+            <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
+          </button>
+        </div>
+
+        <button type="button" onclick="handleBalanceOrWithdrawClick('balance')" class="px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-amber-500/35 text-amber-200 font-semibold text-xs transition flex items-center gap-1.5 cursor-pointer">
+          <i data-lucide="piggy-bank" class="w-3.5 h-3.5 text-amber-400"></i>
+          <span>Balance</span>
+        </button>
+
+        <button type="button" onclick="handleBalanceOrWithdrawClick('withdraw')" class="px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-emerald-500/35 text-emerald-300 font-semibold text-xs transition flex items-center gap-1.5 cursor-pointer">
+          <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 text-emerald-400"></i>
+          <span>Withdrawal</span>
+        </button>
+
+        <button type="button" onclick="requireAuth(() => openDepositModal('starter'))" class="px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs sm:text-sm transition flex items-center gap-1.5 shadow-lg shadow-amber-500/20 cursor-pointer">
+          <i data-lucide="wallet" class="w-4 h-4"></i>
+          <span>Deposit (<span class="money-val" data-usd="60">$60</span>+)</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="view-landing" class="flex-1">
+    <!-- Hero Section -->
+    <section class="relative overflow-hidden hero-grid border-b border-amber-500/15 bg-slate-950/35">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          <div class="lg:col-span-7 space-y-6">
+            <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-amber-500/15 border border-amber-500/35 text-amber-300 text-xs font-semibold backdrop-blur-sm">
+              <i data-lucide="landmark" class="w-3.5 h-3.5"></i>
+              <span>The Gold Mine Program Hub • <span class="money-val" data-usd="60">$60</span> Starting Entry • ETH &amp; BTC</span>
+            </div>
+
+            <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white leading-tight drop-shadow">
+              Simple, Transparent Access to <span class="gold-gradient-text">Real-World Yield</span> &amp; Venture Pools.
+            </h1>
+
+            <p class="text-base sm:text-lg text-slate-200 leading-relaxed max-w-2xl">
+              Welcome to <strong class="text-white">The Gold Mine Program Hub</strong>. We organize commercial investments into mining tiers—starting at a <strong class="text-amber-400"><span class="money-val" data-usd="60">$60</span> Starter Pan</strong> up to equipment leases and multi-year venture pools, funded directly via <strong class="text-indigo-300">Ethereum (ETH)</strong> and <strong class="text-amber-300">Bitcoin (BTC)</strong>.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-3 pt-2">
+              <button type="button" onclick="requireAuth(() => openDepositModal('starter'))" class="px-6 py-3.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-sm transition flex items-center gap-2 shadow-xl shadow-amber-500/25 cursor-pointer">
+                <span>Start with <span class="money-val" data-usd="60">$60</span> Starter Pan</span>
+                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+              </button>
+              <a href="#gold-bullion-showcase" class="px-5 py-3.5 rounded-xl bg-slate-900/90 hover:bg-slate-800 text-white font-semibold text-sm border border-amber-500/25 transition flex items-center gap-2">
+                <i data-lucide="gem" class="w-4 h-4 text-amber-400"></i>
+                <span>View Gold Bullion Vault</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5">
+            <div class="bg-slate-950/88 backdrop-blur-md border border-amber-500/30 rounded-2xl p-6 space-y-5 gold-glow">
+              <div class="flex items-center justify-between border-b border-slate-800 pb-4">
+                <div>
+                  <span class="text-[11px] uppercase tracking-wider text-amber-200/70 font-semibold">Active Program Pool Ledger</span>
+                  <h2 id="hero-aum-display" class="text-2xl sm:text-3xl font-extrabold text-white mt-0.5">$3,255,000</h2>
+                </div>
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+                  <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> Live
+                </span>
+              </div>
+
+              <div class="grid grid-cols-2 gap-3 text-xs">
+                <div class="p-3.5 rounded-xl bg-slate-900/90 border border-slate-800">
+                  <span class="text-slate-400 block">Reserve Pool</span>
+                  <span id="hero-reserve-display" class="text-base font-bold text-amber-400 mt-0.5 block">$245,000</span>
+                  <span class="text-[11px] text-slate-500">Liquidity buffer</span>
+                </div>
+                <div class="p-3.5 rounded-xl bg-slate-900/90 border border-slate-800">
+                  <span class="text-slate-400 block">Minimum Starting Entry</span>
+                  <span class="text-base font-bold text-white mt-0.5 block money-val" data-usd="60">$60</span>
+                  <span class="text-[11px] text-emerald-400">Starter Pan 30-Day Cycle</span>
+                </div>
+              </div>
+
+              <div class="space-y-2.5 text-xs">
+                <div class="text-slate-400 font-semibold uppercase tracking-wider text-[11px]">Accepted Crypto Payment Methods (<span class="money-val" data-usd="60">$60</span> Min)</div>
+                <div class="flex flex-wrap gap-2">
+                  <span class="px-3 py-1.5 rounded-lg bg-indigo-500/15 border border-indigo-500/35 text-indigo-300 font-semibold flex items-center gap-1.5">
+                    <span>Ξ</span> Ethereum (ETH)
+                  </span>
+                  <span class="px-3 py-1.5 rounded-lg bg-amber-500/15 border border-amber-500/35 text-amber-300 font-semibold flex items-center gap-1.5">
+                    <span>₿</span> Bitcoin (BTC)
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Gold Bullion Vault Showcase -->
+    <section id="gold-bullion-showcase" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 border-b border-amber-500/15">
+      <div class="bg-slate-950/90 backdrop-blur-md border border-amber-500/30 rounded-2xl p-6 sm:p-8 gold-glow">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-6">
+            <div class="rounded-2xl overflow-hidden border border-amber-500/30 bg-gradient-to-br from-amber-950/50 via-slate-950 to-black shadow-2xl p-4 sm:p-6 flex items-center justify-center">
+              <svg viewBox="0 0 600 360" class="w-full h-64 sm:h-72" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="1 Kilo Fine Gold 999.9 Bullion Bars and Gold Coins">
+                <defs>
+                  <linearGradient id="barTop" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#FEF9C3"/>
+                    <stop offset="45%" stop-color="#FACC15"/>
+                    <stop offset="100%" stop-color="#D97706"/>
+                  </linearGradient>
+                  <linearGradient id="barFront" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#F59E0B"/>
+                    <stop offset="60%" stop-color="#B45309"/>
+                    <stop offset="100%" stop-color="#78350F"/>
+                  </linearGradient>
+                  <linearGradient id="barSide" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#D97706"/>
+                    <stop offset="100%" stop-color="#451A03"/>
+                  </linearGradient>
+                  <radialGradient id="goldCoinGrad" cx="35%" cy="30%" r="70%">
+                    <stop offset="0%" stop-color="#FEF08A"/>
+                    <stop offset="50%" stop-color="#F59E0B"/>
+                    <stop offset="100%" stop-color="#78350F"/>
+                  </radialGradient>
+                </defs>
+                <ellipse cx="300" cy="285" rx="250" ry="42" fill="#F59E0B" fill-opacity="0.14"/>
+                <g transform="translate(80, 95)">
+                  <polygon points="30,0 205,0 230,36 5,36" fill="url(#barTop)" stroke="#FDE047" stroke-width="1"/>
+                  <polygon points="5,36 230,36 230,86 5,86" fill="url(#barFront)" stroke="#92400E" stroke-width="1"/>
+                  <polygon points="205,0 230,36 230,86 205,50" fill="url(#barSide)"/>
+                  <text x="117" y="23" text-anchor="middle" fill="#451A03" font-size="11" font-weight="800" letter-spacing="1.5">FINE GOLD 999.9</text>
+                  <text x="117" y="65" text-anchor="middle" fill="#FEF3C7" font-size="11" font-weight="700" letter-spacing="1">1 KILO BULLION</text>
+                </g>
+                <g transform="translate(310, 95)">
+                  <polygon points="30,0 205,0 230,36 5,36" fill="url(#barTop)" stroke="#FDE047" stroke-width="1"/>
+                  <polygon points="5,36 230,36 230,86 5,86" fill="url(#barFront)" stroke="#92400E" stroke-width="1"/>
+                  <polygon points="205,0 230,36 230,86 205,50" fill="url(#barSide)"/>
+                  <text x="117" y="23" text-anchor="middle" fill="#451A03" font-size="11" font-weight="800" letter-spacing="1.5">FINE GOLD 999.9</text>
+                  <text x="117" y="65" text-anchor="middle" fill="#FEF3C7" font-size="11" font-weight="700" letter-spacing="1">1 KILO BULLION</text>
+                </g>
+                <g transform="translate(175, 165)">
+                  <polygon points="35,0 225,0 255,44 5,44" fill="url(#barTop)" stroke="#FEF08A" stroke-width="1.2"/>
+                  <polygon points="5,44 255,44 255,104 5,104" fill="url(#barFront)" stroke="#78350F" stroke-width="1.2"/>
+                  <polygon points="225,0 255,44 255,104 225,60" fill="url(#barSide)"/>
+                  <text x="130" y="27" text-anchor="middle" fill="#451A03" font-size="12" font-weight="800" letter-spacing="1.8">FINE GOLD 999.9</text>
+                  <text x="130" y="78" text-anchor="middle" fill="#FEF3C7" font-size="12" font-weight="700" letter-spacing="1.2">1 KILO BULLION</text>
+                </g>
+                <g transform="translate(72, 232)">
+                  <ellipse cx="42" cy="24" rx="40" ry="18" fill="url(#goldCoinGrad)" stroke="#FEF08A" stroke-width="1.2"/>
+                  <ellipse cx="42" cy="18" rx="40" ry="18" fill="url(#barTop)" stroke="#92400E" stroke-width="1.2"/>
+                  <text x="42" y="22" text-anchor="middle" fill="#451A03" font-size="10" font-weight="800">Au 999.9</text>
+                </g>
+                <g transform="translate(456, 232)">
+                  <ellipse cx="42" cy="24" rx="40" ry="18" fill="url(#goldCoinGrad)" stroke="#FEF08A" stroke-width="1.2"/>
+                  <ellipse cx="42" cy="18" rx="40" ry="18" fill="url(#barTop)" stroke="#92400E" stroke-width="1.2"/>
+                  <text x="42" y="22" text-anchor="middle" fill="#451A03" font-size="10" font-weight="800">Au 999.9</text>
+                </g>
+              </svg>
+            </div>
+          </div>
+          <div class="lg:col-span-6 space-y-4">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-300 text-xs font-semibold">
+              <i data-lucide="award" class="w-3.5 h-3.5"></i>
+              <span>999.9 Fine Bullion Reserve &amp; Mining Allocation</span>
+            </div>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-white">Physical Gold Bullion &amp; Mining Operations</h2>
+            <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
+              Every pool tier on <strong class="text-white">The Gold Mine Program Hub</strong> maps to real-world gold mining claims, processing equipment leases, and bullion-backed reserve pools starting at <strong class="text-amber-400"><span class="money-val" data-usd="60">$60</span></strong>.
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1 text-xs">
+              <div class="p-3.5 rounded-xl bg-slate-900/90 border border-slate-800">
+                <div class="font-bold text-amber-300">999.9 Bullion Standard</div>
+                <p class="text-slate-400 mt-1">Vaulted reserve benchmark paired with active alluvial &amp; hard-rock extraction.</p>
+              </div>
+              <div class="p-3.5 rounded-xl bg-slate-900/90 border border-slate-800">
+                <div class="font-bold text-emerald-300">Permanent Transaction IDs</div>
+                <p class="text-slate-400 mt-1">Every confirmed deposit receives a permanent ID with a 1-hour confirmation window.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How to Buy BTC & ETH Guide -->
+    <section id="deposit-guide" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 border-b border-amber-500/15">
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <span class="text-xs font-bold uppercase tracking-wider text-amber-400">Funding Steps</span>
+        <h2 class="text-2xl sm:text-4xl font-extrabold text-white mt-1">How to Deposit with BTC or ETH</h2>
+        <p class="text-sm text-slate-300 mt-2">
+          Start with at least <strong class="text-amber-400"><span class="money-val" data-usd="60">$60</span></strong> in Bitcoin (BTC) or Ethereum (ETH) from any self-custody wallet or exchange.
+        </p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="bg-slate-950/90 border border-slate-800 rounded-2xl p-6 space-y-3">
+          <div class="w-10 h-10 rounded-xl bg-amber-500/15 border border-amber-500/30 text-amber-400 font-extrabold flex items-center justify-center">1</div>
+          <h3 class="text-base font-bold text-white">Choose Tier &amp; Copy Address</h3>
+          <p class="text-xs text-slate-300 leading-relaxed">Select a tier from <strong class="text-amber-300"><span class="money-val" data-usd="60">$60</span></strong> upwards, copy the BTC or ETH deposit address, send your payment, and tap <strong>Confirm Deposit</strong>.</p>
+        </div>
+        <div class="bg-slate-950/90 border border-slate-800 rounded-2xl p-6 space-y-3">
+          <div class="w-10 h-10 rounded-xl bg-indigo-500/15 border border-indigo-500/30 text-indigo-300 font-extrabold flex items-center justify-center">2</div>
+          <h3 class="text-base font-bold text-white">Upload Screenshot &amp; Select Asset</h3>
+          <p class="text-xs text-slate-300 leading-relaxed">On the verification step, select whether you sent <strong>BTC</strong> or <strong>ETH</strong>, upload your payment screenshot, and tap <strong>Confirm My Deposit</strong>.</p>
+        </div>
+        <div class="bg-slate-950/90 border border-slate-800 rounded-2xl p-6 space-y-3">
+          <div class="w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 font-extrabold flex items-center justify-center">3</div>
+          <h3 class="text-base font-bold text-white">Permanent ID &amp; 1-Hour Window</h3>
+          <p class="text-xs text-slate-300 leading-relaxed">Receive a <strong>permanent transaction ID</strong> in <strong>Deposit Pending</strong> status with a cancellable <strong>1-hour</strong> deposit confirmation notice.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Mining Tiers -->
+    <section id="mining-pools" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 border-b border-amber-500/15">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-amber-400">Investment Tiers</span>
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-white mt-1">Mining &amp; Venture Pools</h2>
+        </div>
+        <p class="text-xs text-slate-400">All tiers accept ETH &amp; BTC starting at <span class="money-val" data-usd="60">$60</span>.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6">
+        <div class="bg-slate-950/90 border border-amber-500/35 rounded-2xl p-6 flex flex-col justify-between gold-glow">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="px-2.5 py-1 rounded-md bg-amber-500/15 text-amber-300 text-[11px] font-bold">TIER 01 • ENTRY</span>
+              <span class="text-xs font-bold text-emerald-400">14% Cycle</span>
+            </div>
+            <h3 class="text-lg font-extrabold text-white">Starter Pan Pool</h3>
+            <p class="text-xs text-slate-400">Accessible entry pool for alluvial gold washing operations.</p>
+            <div class="pt-2 border-t border-slate-800/80 space-y-1.5 text-xs">
+              <div class="flex justify-between"><span class="text-slate-400">Minimum Deposit</span><span class="font-bold text-white money-val" data-usd="60">$60</span></div>
+              <div class="flex justify-between"><span class="text-slate-400">Cycle Length</span><span class="font-semibold text-slate-200">30 Days</span></div>
+              <div class="flex justify-between"><span class="text-slate-400">Settlement</span><span class="font-semibold text-amber-300">ETH / BTC</span></div>
+            </div>
+          </div>
+          <button type="button" onclick="requireAuth(() => openDepositModal('starter'))" class="mt-6 w-full py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs transition cursor-pointer">
+            Invest from <span class="money-val" data-usd="60">$60</span>
+          </button>
+        </div>
+
+        <div class="bg-slate-950/90 border border-slate-800 rounded-2xl p-6 flex flex-col justify-between">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="px-2.5 py-1 rounded-md bg-slate-800 text-slate-200 text-[11px] font-bold">TIER 02 • GROWTH</span>
+              <span class="text-xs font-bold text-emerald-400">22% Cycle</span>
+            </div>
+            <h3 class="text-lg font-extrabold text-white">Sluice &amp; Dredge Unit</h3>
+            <p class="text-xs text-slate-400">Mid-tier recovery equipment deployment across active claims.</p>
+            <div class="pt-2 border-t border-slate-800/80 space-y-1.5 text-xs">
+              <div class="flex justify-between"><span class="text-slate-400">Minimum Deposit</span><span class="font-bold text-white money-val" data-usd="250">$250</span></div>
+              <div class="flex justify-between"><span class="text-slate-400">Cycle Length</span><span class="font-semibold text-slate-200">60 Days</span></div>
+              <div class="flex justify-between"><span class="text-slate-400">Settlement</span><span class="font-semibold text-amber-300">ETH / BTC</span></div>
+            </div>
+          </div>
+          <button type="button" onclick="requireAuth(() => openDepositModal('sluice'))" class="mt-6 w-full py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold text-xs transition cursor-pointer">
+            Invest from <span class="money-val" data-usd="250">$250</span>
+          </button>
+        </div>
+
+        <div class="bg-slate-950/90 border border-slate-800 rounded-2xl p-6 flex flex-col justify-between">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="px-2.5 py-1 rounded-md bg-slate-800 text-slate-200 text-[11px] font-bold">TIER 03 • LEASE</span>
+              <span class="text-xs font-bold text-emerald-400">34% Cycle</span>
+            </div>
+            <h3 class="text-lg font-extrabold text-white">Heavy Drill &amp; Haul</h3>
+            <p class="text-xs text-slate-400">Commercial excavation and ore transport fleet allocation.</p>
+            <div class="pt-2 border-t border-slate-800/80 space-y-1.5 text-xs">
+              <div class="flex justify-between"><span class="text-slate-400">Minimum Deposit</span><span class="font-bold text-white money-val" data-usd="1000">$1,000</span></div>
+              <div class="flex justify-between"><span class="text-slate-400">Cycle Length</span><span class="font-semibold text-slate-200">90 Days</span></div>
+              <div class="flex justify-between"><span class="text-slate-400">Settlement</span><span class="font-semibold text-amber-300">ETH / BTC</span></div>
+            </div>
+          </div>
+          <button type="button" onclick="requireAuth(() => openDepositModal('drill'))" class="mt-6 w-full py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold text-xs transition cursor-pointer">
+            Invest from <span class="money-val" data-usd="1000">$1,000</span>
+          </button>
+        </div>
+
+        <div class="bg-slate-950/90 border border-slate-800 rounded-2xl p-6 flex flex-col justify-between">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="px-2.5 py-1 rounded-md bg-slate-800 text-slate-200 text-[11px] font-bold">TIER 04 • VENTURE</span>
+              <span class="text-xs font-bold text-emerald-400">48% Cycle</span>
+            </div>
+            <h3 class="text-lg font-extrabold text-white">Bullion Vault Syndicate</h3>
+            <p class="text-xs text-slate-400">Multi-claim refining and bullion reserve syndicate pool.</p>
+            <div class="pt-2 border-t border-slate-800/80 space-y-1.5 text-xs">
+              <div class="flex justify-between"><span class="text-slate-400">Minimum Deposit</span><span class="font-bold text-white money-val" data-usd="5000">$5,000</span></div>
+              <div class="flex justify-between"><span class="text-slate-400">Cycle Length</span><span class="font-semibold text-slate-200">180 Days</span></div>
+              <div class="flex justify-between"><span class="text-slate-400">Settlement</span><span class="font-semibold text-amber-300">ETH / BTC</span></div>
+            </div>
+          </div>
+          <button type="button" onclick="requireAuth(() => openDepositModal('syndicate'))" class="mt-6 w-full py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold text-xs transition cursor-pointer">
+            Invest from <span class="money-val" data-usd="5000">$5,000</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Yield Simulator -->
+    <section id="simulator" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 border-b border-amber-500/15">
+      <div class="bg-slate-950/90 border border-amber-500/25 rounded-2xl p-6 sm:p-8 gold-glow">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-7 space-y-5">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-amber-400">Interactive Return Estimator</span>
+              <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-1">Projected Cycle Estimator</h2>
+              <p class="text-xs sm:text-sm text-slate-300 mt-1">Adjust principal starting at <span class="money-val" data-usd="60">$60</span> and select a pool tier.</p>
+            </div>
+
+            <div class="space-y-2">
+              <div class="flex justify-between text-xs font-semibold">
+                <span class="text-slate-300">Principal Amount (USD Base)</span>
+                <span id="sim-principal-display" class="text-amber-400 font-bold">$500</span>
+              </div>
+              <label for="sim-principal-slider" class="sr-only">Principal Amount Slider</label>
+              <input id="sim-principal-slider" type="range" min="60" max="25000" step="10" value="500" oninput="updateSimulator()" class="w-full" />
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
+              <button type="button" onclick="selectSimTier('starter')" id="sim-btn-starter" class="sim-tier-btn py-2.5 px-3 rounded-xl border border-amber-500 bg-amber-500/20 text-amber-200 font-bold cursor-pointer">Starter (14%)</button>
+              <button type="button" onclick="selectSimTier('sluice')" id="sim-btn-sluice" class="sim-tier-btn py-2.5 px-3 rounded-xl border border-slate-800 bg-slate-900 text-slate-300 font-semibold cursor-pointer">Sluice (22%)</button>
+              <button type="button" onclick="selectSimTier('drill')" id="sim-btn-drill" class="sim-tier-btn py-2.5 px-3 rounded-xl border border-slate-800 bg-slate-900 text-slate-300 font-semibold cursor-pointer">Drill (34%)</button>
+              <button type="button" onclick="selectSimTier('syndicate')" id="sim-btn-syndicate" class="sim-tier-btn py-2.5 px-3 rounded-xl border border-slate-800 bg-slate-900 text-slate-300 font-semibold cursor-pointer">Syndicate (48%)</button>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 bg-slate-900/90 border border-slate-800 rounded-2xl p-6 space-y-4">
+            <div class="flex justify-between items-baseline border-b border-slate-800 pb-3">
+              <span class="text-xs text-slate-400">Estimated Cycle Return</span>
+              <span id="sim-profit-display" class="text-2xl font-extrabold text-emerald-400">+$70</span>
+            </div>
+            <div class="flex justify-between items-baseline">
+              <span class="text-xs text-slate-400">Estimated Total at Maturity</span>
+              <span id="sim-total-display" class="text-xl font-extrabold text-white">$570</span>
+            </div>
+            <div class="flex justify-between text-xs text-slate-400">
+              <span>Cycle Duration</span>
+              <span id="sim-days-display" class="font-semibold text-amber-300">30 Days</span>
+            </div>
+            <button type="button" onclick="requireAuth(() => openDepositModal(currentSimTier))" class="w-full py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs transition cursor-pointer">
+              Proceed to Deposit
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Balance & Withdraw Profit (Unlocked Only After Making a Deposit) -->
+    <section id="account-balance-section" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 border-b border-amber-500/15">
+      <div class="bg-slate-950/92 border border-amber-500/30 rounded-2xl p-6 sm:p-8 gold-glow space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-800 pb-4">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-amber-400">Investor Wallet &amp; Profit Payouts</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-1">Balance &amp; Withdraw Profit</h2>
+            <p class="text-xs sm:text-sm text-slate-300 mt-1">
+              Accessible only after recording a deposit (<span class="money-val" data-usd="60">$60</span> minimum).
+            </p>
+          </div>
+          <span id="balance-access-badge" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold bg-rose-500/15 text-rose-300 border border-rose-500/35">
+            <i data-lucide="lock" class="w-3.5 h-3.5"></i>
+            <span>Locked Until Deposit</span>
+          </span>
+        </div>
+
+        <!-- Locked State View (shown before any deposit is recorded) -->
+        <div id="balance-locked-panel" class="p-5 rounded-2xl bg-slate-900/90 border border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="space-y-1 text-xs sm:text-sm">
+            <div class="font-bold text-white flex items-center gap-2">
+              <i data-lucide="shield-alert" class="w-4 h-4 text-amber-400 shrink-0"></i>
+              <span>Deposit Required to Access Balance &amp; Withdraw Profit</span>
+            </div>
+            <p class="text-slate-300 leading-relaxed">
+              You have not recorded a deposit yet. Make a deposit first to view your active balance and request a profit withdrawal.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 shrink-0">
+            <button type="button" onclick="openDepositRequiredNotice()" class="px-3.5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 font-semibold text-xs transition cursor-pointer">
+              Why Locked?
+            </button>
+            <button type="button" onclick="requireAuth(() => openDepositModal('starter'))" class="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs transition cursor-pointer">
+              Deposit Now (<span class="money-val" data-usd="60">$60</span>+)
+            </button>
+          </div>
+        </div>
+
+        <!-- Unlocked State View (shown only after at least one deposit is recorded) -->
+        <div id="balance-unlocked-panel" class="hidden space-y-6">
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+            <div class="p-4 rounded-xl bg-slate-900/90 border border-slate-800 space-y-1">
+              <span class="text-slate-400 block">Total Deposited Balance</span>
+              <span id="user-deposited-balance" class="text-2xl font-extrabold text-white block">$0.00</span>
+              <span class="text-[11px] text-slate-500">From recorded deposits</span>
+            </div>
+            <div class="p-4 rounded-xl bg-slate-900/90 border border-slate-800 space-y-1">
+              <span class="text-slate-400 block">Available Estimated Profit</span>
+              <span id="user-available-profit" class="text-2xl font-extrabold text-emerald-400 block">$0.00</span>
+              <span class="text-[11px] text-slate-500">Eligible for profit withdrawal</span>
+            </div>
+            <div class="p-4 rounded-xl bg-slate-900/90 border border-slate-800 space-y-1">
+              <span class="text-slate-400 block">Total Profit Withdrawn</span>
+              <span id="user-withdrawn-profit" class="text-2xl font-extrabold text-amber-300 block">$0.00</span>
+              <span id="user-withdrawal-count" class="text-[11px] text-slate-500">0 withdrawals recorded</span>
+            </div>
+          </div>
+
+          <form onsubmit="handleWithdrawProfitSubmit(event)" class="p-5 rounded-2xl bg-slate-900/80 border border-emerald-500/25 grid grid-cols-1 md:grid-cols-12 gap-4 items-end text-xs">
+            <div class="md:col-span-4">
+              <label for="withdraw-amount-input" class="block text-slate-300 font-semibold mb-1">Withdraw Profit Amount (USD)</label>
+              <input id="withdraw-amount-input" type="number" min="0.01" step="0.01" required placeholder="0.00" class="w-full px-3 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-white font-bold" />
+            </div>
+            <div class="md:col-span-3">
+              <label for="withdraw-asset-select" class="block text-slate-300 font-semibold mb-1">Payout Asset</label>
+              <select id="withdraw-asset-select" class="w-full px-3 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-white font-semibold">
+                <option value="BTC">Bitcoin (BTC)</option>
+                <option value="ETH">Ethereum (ETH)</option>
+                <option value="USDT (TRC20)">Tether USD (USDT - TRC20)</option>
+                <option value="USDC (ERC20)">USD Coin (USDC - ERC20)</option>
+                <option value="Bank Transfer">Direct Bank Transfer</option>
+              </select>
+            </div>
+            <div class="md:col-span-5">
+              <label for="withdraw-address-input" class="block text-slate-300 font-semibold mb-1">Destination Wallet Address</label>
+              <input id="withdraw-address-input" type="text" required placeholder="bc1q..., 0x..., TRC20 address, or account/IBAN" class="w-full px-3 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-white font-mono" />
+            </div>
+            <div class="md:col-span-12 flex flex-wrap items-center justify-between gap-3 pt-1">
+              <span class="text-slate-400">Withdrawals draw from your available profit balance.</span>
+              <button type="submit" class="px-5 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-sm transition cursor-pointer">
+                Withdraw Profit
+              </button>
+            </div>
+          </form>
+
+          <div id="user-withdrawals-list" class="space-y-2 text-xs"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Asset Ledger & Recorded Deposits -->
+    <section id="transparency" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-10">
+      <div class="bg-slate-950/90 border border-slate-800 rounded-2xl p-6">
+        <h2 class="text-xl font-extrabold text-white mb-4">Your Recorded Deposits &amp; Permanent Transaction IDs</h2>
+        <div id="user-deposits-list" class="space-y-3 text-xs">
+          <p class="text-slate-400">No deposits recorded yet in this session. Start a deposit to generate a permanent transaction ID.</p>
+        </div>
+      </div>
+
+      <!-- Deposit Care & AI Assistant Board -->
+      <div class="bg-slate-950/95 border border-amber-500/35 rounded-2xl p-6 sm:p-8 gold-glow space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-4">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-amber-400">Investor Care &amp; Real-Time AI Assistant</span>
+            <h2 class="text-2xl font-extrabold text-white mt-0.5">Deposit Care &amp; AI Assistant</h2>
+            <p class="text-xs text-slate-300 mt-1">Ask about deposits, permanent transaction IDs, 1-hour confirmation windows, Trust Wallet setup, or buying BTC &amp; ETH.</p>
+          </div>
+          <span class="px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs font-semibold">Online</span>
+        </div>
+
+        <div id="ai-chat-messages" class="h-72 overflow-y-auto space-y-3 p-4 rounded-xl bg-slate-900/90 border border-slate-800 text-xs sm:text-sm">
+          <div class="p-3.5 rounded-xl bg-amber-500/10 border border-amber-500/25 text-slate-100 leading-relaxed">
+            <strong class="text-amber-300 block mb-1">Gold Mine AI Assistant</strong>
+            Welcome to The Gold Mine Program Hub. I can guide you on depositing from <strong class="text-amber-300">$60</strong>, setting up Trust Wallet or another established crypto wallet, purchasing BTC or ETH, and checking your permanent deposit transaction ID (1-hour confirmation window).
+          </div>
+        </div>
+
+        <div class="flex flex-wrap gap-2 text-xs">
+          <button type="button" onclick="sendQuickPrompt('How do I download Trust Wallet and buy BTC or ETH?')" class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-200 transition cursor-pointer">Trust Wallet &amp; Buying BTC/ETH</button>
+          <button type="button" onclick="sendQuickPrompt('How does the 1-hour deposit confirmation and permanent ID work?')" class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-200 transition cursor-pointer">1-Hour Confirmation &amp; ID</button>
+          <button type="button" onclick="sendQuickPrompt('What is the minimum investment amount?')" class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-200 transition cursor-pointer">$60 Minimum Entry</button>
+        </div>
+
+        <form onsubmit="handleAiChatSubmit(event)" class="flex gap-2">
+          <label for="ai-chat-input" class="sr-only">Ask the AI Assistant</label>
+          <input id="ai-chat-input" type="text" required placeholder="Ask anything about deposits, wallets, BTC/ETH, or mining tiers..." class="flex-1 px-4 py-3 rounded-xl bg-slate-900 border border-slate-700 focus:border-amber-400 focus:outline-none text-sm text-white" />
+          <button type="submit" class="px-5 py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-sm transition flex items-center gap-1.5 cursor-pointer">
+            <span>Send</span>
+            <i data-lucide="send" class="w-4 h-4"></i>
+          </button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Multi-Layer Deposit Modal -->
+  <div id="deposit-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-slate-950 border border-amber-500/35 rounded-2xl max-w-lg w-full p-6 space-y-5 relative my-8">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+        <div>
+          <span class="text-[11px] uppercase tracking-wider text-amber-400 font-bold">Deposit Flow</span>
+          <h3 id="deposit-modal-title" class="text-lg font-extrabold text-white">Step 1: Send Crypto &amp; Copy Address</h3>
+        </div>
+        <button type="button" onclick="closeDepositModal()" class="p-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-slate-400 hover:text-white cursor-pointer" aria-label="Close deposit modal">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <!-- Layer 1: Address & Amount -->
+      <div id="deposit-layer-1" class="space-y-4 text-xs">
+        <div>
+          <label for="deposit-tier-select" class="block text-slate-300 font-semibold mb-1">Select Mining Tier</label>
+          <select id="deposit-tier-select" onchange="onDepositTierChange()" class="w-full px-3 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white font-semibold">
+            <option value="starter" data-min="60">Starter Pan Pool (Min $60 • 14% / 30d)</option>
+            <option value="sluice" data-min="250">Sluice &amp; Dredge Unit (Min $250 • 22% / 60d)</option>
+            <option value="drill" data-min="1000">Heavy Drill &amp; Haul (Min $1,000 • 34% / 90d)</option>
+            <option value="syndicate" data-min="5000">Bullion Vault Syndicate (Min $5,000 • 48% / 180d)</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="deposit-amount-input" class="block text-slate-300 font-semibold mb-1">Amount (USD Equivalent, Min <span id="deposit-min-label">$60</span>)</label>
+          <input id="deposit-amount-input" type="number" min="60" step="1" value="60" class="w-full px-3 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white font-bold" />
+        </div>
+
+        <div class="p-3.5 rounded-xl bg-slate-900 border border-slate-800 space-y-2">
+          <div class="flex justify-between items-center">
+            <span class="text-amber-300 font-bold">Bitcoin (BTC) Deposit Address</span>
+            <button type="button" onclick="copyText('bc1qxy2kgdygjrsqtzq2n0yrf2493p83kkfjhx0wlh', 'BTC address copied')" class="text-amber-400 hover:underline font-semibold cursor-pointer">Copy BTC</button>
+          </div>
+          <div class="font-mono text-[11px] text-slate-300 break-all bg-slate-950 p-2 rounded-lg border border-slate-800">bc1qxy2kgdygjrsqtzq2n0yrf2493p83kkfjhx0wlh</div>
+        </div>
+
+        <div class="p-3.5 rounded-xl bg-slate-900 border border-slate-800 space-y-2">
+          <div class="flex justify-between items-center">
+            <span class="text-indigo-300 font-bold">Ethereum (ETH) Deposit Address</span>
+            <button type="button" onclick="copyText('0x71C7656EC7ab88b098defB751B7401B5f6d8976F', 'ETH address copied')" class="text-indigo-400 hover:underline font-semibold cursor-pointer">Copy ETH</button>
+          </div>
+          <div class="font-mono text-[11px] text-slate-300 break-all bg-slate-950 p-2 rounded-lg border border-slate-800">0x71C7656EC7ab88b098defB751B7401B5f6d8976F</div>
+        </div>
+
+        <button type="button" onclick="goToDepositLayer2()" class="w-full py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-sm transition cursor-pointer">
+          Confirm Deposit → Upload Proof
+        </button>
+      </div>
+
+      <!-- Layer 2: Asset Choice & Screenshot Upload -->
+      <div id="deposit-layer-2" class="hidden space-y-4 text-xs">
+        <div>
+          <span class="block text-slate-300 font-semibold mb-1.5">Which asset did you send?</span>
+          <div class="grid grid-cols-2 gap-3">
+            <button type="button" id="btn-sent-btc" onclick="selectSentAsset('BTC')" class="py-2.5 px-3 rounded-xl border border-amber-500 bg-amber-500/20 text-amber-200 font-bold cursor-pointer">Sent BTC</button>
+            <button type="button" id="btn-sent-eth" onclick="selectSentAsset('ETH')" class="py-2.5 px-3 rounded-xl border border-slate-700 bg-slate-900 text-slate-300 font-semibold cursor-pointer">Sent ETH</button>
+          </div>
+        </div>
+
+        <div>
+          <label for="deposit-screenshot-input" class="block text-slate-300 font-semibold mb-1">Upload Payment Screenshot</label>
+          <input id="deposit-screenshot-input" type="file" accept="image/*" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-slate-200 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-amber-500 file:text-slate-950 file:font-bold" />
+        </div>
+
+        <div class="flex gap-2 pt-1">
+          <button type="button" onclick="goToDepositLayer1()" class="px-4 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-200 font-semibold cursor-pointer">Back</button>
+          <button type="button" onclick="confirmMyDeposit()" class="flex-1 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-sm transition cursor-pointer">
+            Confirm My Deposit
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Inbox Modal (2-Hour Purpose & Open Access Reminders) -->
+  <div id="inbox-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-slate-950 border border-amber-500/35 rounded-2xl max-w-lg w-full p-6 space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+        <div class="flex items-center gap-2">
+          <span class="text-lg">📥</span>
+          <h3 class="text-base font-extrabold text-white">Investor Inbox • Purpose &amp; Open Access</h3>
+        </div>
+        <button type="button" onclick="closeInboxModal()" class="p-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-slate-400 hover:text-white cursor-pointer" aria-label="Close inbox modal">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div id="inbox-messages-list" class="max-h-80 overflow-y-auto space-y-3 text-xs"></div>
+    </div>
+  </div>
+
+  <!-- Gmail Sign Up / Login Modal -->
+  <div id="auth-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-slate-950 border border-amber-500/35 rounded-2xl max-w-md w-full p-6 space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+        <h3 id="auth-modal-title" class="text-base font-extrabold text-white">Sign Up with Gmail</h3>
+        <button type="button" onclick="closeAuthModal()" class="p-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-slate-400 hover:text-white cursor-pointer" aria-label="Close sign up modal">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <form onsubmit="handleAuthSubmit(event)" class="space-y-3 text-xs">
+        <div>
+          <label for="auth-gmail-input" class="block text-slate-300 font-semibold mb-1">Gmail Address</label>
+          <input id="auth-gmail-input" type="email" required placeholder="investor@gmail.com" class="w-full px-3 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white" />
+        </div>
+        <label class="flex items-center gap-2 text-slate-300 pt-1 cursor-pointer">
+          <input id="auth-human-check" type="checkbox" required class="rounded border-slate-700 bg-slate-900 text-amber-500" />
+          <span>I confirm I am a human participant</span>
+        </label>
+        <button type="submit" class="w-full py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-sm transition cursor-pointer">
+          Continue
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // Supported 14 currencies with conversion factors relative to USD
+    const CURRENCIES = [
+      { code: 'USD', symbol: '$', rate: 1, label: 'United States (USD)' },
+      { code: 'NGN', symbol: '₦', rate: 1580, label: 'Nigeria (NGN)' },
+      { code: 'EUR', symbol: '€', rate: 0.92, label: 'Eurozone (EUR)' },
+      { code: 'GBP', symbol: '£', rate: 0.79, label: 'United Kingdom (GBP)' },
+      { code: 'CAD', symbol: 'C$', rate: 1.38, label: 'Canada (CAD)' },
+      { code: 'AUD', symbol: 'A$', rate: 1.52, label: 'Australia (AUD)' },
+      { code: 'JPY', symbol: '¥', rate: 154, label: 'Japan (JPY)' },
+      { code: 'CHF', symbol: 'CHF ', rate: 0.88, label: 'Switzerland (CHF)' },
+      { code: 'ZAR', symbol: 'R', rate: 18.2, label: 'South Africa (ZAR)' },
+      { code: 'GHS', symbol: '₵', rate: 15.6, label: 'Ghana (GHS)' },
+      { code: 'KES', symbol: 'KSh ', rate: 129, label: 'Kenya (KES)' },
+      { code: 'AED', symbol: 'AED ', rate: 3.67, label: 'UAE (AED)' },
+      { code: 'SGD', symbol: 'S$', rate: 1.34, label: 'Singapore (SGD)' },
+      { code: 'INR', symbol: '₹', rate: 84, label: 'India (INR)' }
+    ];
+
+    // Mining tier configuration
+    const TIERS = {
+      starter: { name: 'Starter Pan Pool', min: 60, rate: 0.14, days: 30 },
+      sluice: { name: 'Sluice & Dredge Unit', min: 250, rate: 0.22, days: 60 },
+      drill: { name: 'Heavy Drill & Haul', min: 1000, rate: 0.34, days: 90 },
+      syndicate: { name: 'Bullion Vault Syndicate', min: 5000, rate: 0.48, days: 180 }
+    };
+
+    // Investor names for scheduled payout notifications
+    const INVESTOR_NAMES = [
+      'Liam Anderson', 'Olivia Martinez', 'Noah Thompson', 'Emma Garcia', 'Oliver Robinson',
+      'Ava Clark', 'Elijah Rodriguez', 'Sophia Lewis', 'Lucas Lee', 'Mia Walker',
+      'Mason Hall', 'Isabella Allen', 'Logan Young', 'Charlotte Hernandez', 'Ethan King',
+      'Amelia Wright', 'Jacob Lopez', 'Harper Hill', 'Jackson Scott', 'Evelyn Green'
+    ];
+
+    let activeCurrency = CURRENCIES[0];
+    let currentUser = null;
+    let currentSimTier = 'starter';
+    let selectedSentAsset = 'BTC';
+    let recordedDeposits = [];
+    let recordedWithdrawals = [];
+    let inboxMessages = [];
+
+    function initCurrencySelect() {
+      const sel = document.getElementById('global-currency-select');
+      if (!sel) return;
+      sel.innerHTML = CURRENCIES.map(c => `<option value="${c.code}">${c.label}</option>`).join('');
+    }
+
+    function formatMoney(usdAmount) {
+      const val = Number(usdAmount) * activeCurrency.rate;
+      const decimals = ['JPY', 'NGN', 'KES'].includes(activeCurrency.code) ? 0 : 2;
+      const formatted = val.toLocaleString('en-US', { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
+      return `${activeCurrency.symbol}${formatted}`;
+    }
+
+    function setCurrency(code) {
+      activeCurrency = CURRENCIES.find(c => c.code === code) || CURRENCIES[0];
+      const sel = document.getElementById('global-currency-select');
+      if (sel && sel.value !== activeCurrency.code) {
+        sel.value = activeCurrency.code;
+      }
+      document.querySelectorAll('.money-val').forEach(el => {
+        const usd = parseFloat(el.getAttribute('data-usd'));
+        if (!isNaN(usd)) el.textContent = formatMoney(usd);
+      });
+      const aumEl = document.getElementById('hero-aum-display');
+      const resEl = document.getElementById('hero-reserve-display');
+      if (aumEl) aumEl.textContent = formatMoney(3255000);
+      if (resEl) resEl.textContent = formatMoney(245000);
+      updateSimulator();
+      renderDepositsList();
+      updateBalanceAndWithdrawUI();
+    }
+
+    function showToast(message) {
+      const container = document.getElementById('toast-container');
+      if (!container) return;
+      const toast = document.createElement('div');
+      toast.className = 'px-4 py-2.5 rounded-xl bg-slate-900/95 border border-amber-500/40 text-xs font-semibold text-white shadow-xl';
+      toast.textContent = message;
+      container.appendChild(toast);
+      setTimeout(() => toast.remove(), 3500);
+    }
+
+    function copyText(text, msg) {
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).catch(() => {});
+        } else {
+          const temp = document.createElement('textarea');
+          temp.value = text;
+          document.body.appendChild(temp);
+          temp.select();
+          document.execCommand('copy');
+          document.body.removeChild(temp);
+        }
+      } catch {
+        // Fallback if clipboard API is restricted
+      }
+      showToast(msg);
+    }
+
+    function openDepositRequiredNotice() {
+      const notice = document.getElementById('deposit-required-notice');
+      if (notice) {
+        notice.classList.remove('hidden');
+        if (window.lucide) lucide.createIcons();
+      }
+    }
+
+    function dismissDepositRequiredNotice() {
+      const notice = document.getElementById('deposit-required-notice');
+      if (notice) notice.classList.add('hidden');
+    }
+
+    function openAuthModal(mode) {
+      const titleEl = document.getElementById('auth-modal-title');
+      if (titleEl) {
+        titleEl.textContent = mode === 'login' ? 'Login with Gmail' : 'Sign Up with Gmail';
+      }
+      document.getElementById('auth-modal')?.classList.remove('hidden');
+    }
+
+    function closeAuthModal() {
+      document.getElementById('auth-modal')?.classList.add('hidden');
+    }
+
+    function handleAuthSubmit(e) {
+      e.preventDefault();
+      const email = document.getElementById('auth-gmail-input').value.trim();
+      currentUser = { email };
+      document.getElementById('header-auth-logged-out').classList.add('hidden');
+      const loggedInEl = document.getElementById('header-auth-logged-in');
+      loggedInEl.classList.remove('hidden');
+      loggedInEl.classList.add('flex');
+      document.getElementById('header-user-email').textContent = email;
+      closeAuthModal();
+      showToast(`Signed in as ${email}`);
+    }
+
+    function logoutUser() {
+      currentUser = null;
+      const loggedInEl = document.getElementById('header-auth-logged-in');
+      loggedInEl.classList.add('hidden');
+      loggedInEl.classList.remove('flex');
+      document.getElementById('header-auth-logged-out').classList.remove('hidden');
+      showToast('Signed out');
+    }
+
+    function requireAuth(callback) {
+      if (!currentUser) {
+        openAuthModal('signup');
+        showToast('Please sign up or log in with Gmail first.');
+        return;
+      }
+      callback();
+    }
+
+    function openDepositModal(tierKey = 'starter') {
+      const select = document.getElementById('deposit-tier-select');
+      select.value = TIERS[tierKey] ? tierKey : 'starter';
+      onDepositTierChange();
+      goToDepositLayer1();
+      document.getElementById('deposit-modal').classList.remove('hidden');
+    }
+
+    function closeDepositModal() {
+      document.getElementById('deposit-modal').classList.add('hidden');
+    }
+
+    function onDepositTierChange() {
+      const key = document.getElementById('deposit-tier-select').value;
+      const tier = TIERS[key] || TIERS.starter;
+      const input = document.getElementById('deposit-amount-input');
+      input.min = tier.min;
+      if (parseFloat(input.value) < tier.min || isNaN(parseFloat(input.value))) {
+        input.value = tier.min;
+      }
+      document.getElementById('deposit-min-label').textContent = formatMoney(tier.min);
+    }
+
+    function goToDepositLayer1() {
+      document.getElementById('deposit-modal-title').textContent = 'Step 1: Send Crypto & Copy Address';
+      document.getElementById('deposit-layer-1').classList.remove('hidden');
+      document.getElementById('deposit-layer-2').classList.add('hidden');
+    }
+
+    function goToDepositLayer2() {
+      const tierKey = document.getElementById('deposit-tier-select').value;
+      const tier = TIERS[tierKey] || TIERS.starter;
+      const amt = parseFloat(document.getElementById('deposit-amount-input').value);
+      if (isNaN(amt) || amt < tier.min) {
+        showToast(`Minimum amount for ${tier.name} is ${formatMoney(tier.min)}.`);
+        return;
+      }
+      document.getElementById('deposit-modal-title').textContent = 'Step 2: Select Asset & Upload Screenshot';
+      document.getElementById('deposit-layer-1').classList.add('hidden');
+      document.getElementById('deposit-layer-2').classList.remove('hidden');
+    }
+
+    function selectSentAsset(asset) {
+      selectedSentAsset = asset;
+      const btcBtn = document.getElementById('btn-sent-btc');
+      const ethBtn = document.getElementById('btn-sent-eth');
+      if (asset === 'BTC') {
+        btcBtn.className = 'py-2.5 px-3 rounded-xl border border-amber-500 bg-amber-500/20 text-amber-200 font-bold cursor-pointer';
+        ethBtn.className = 'py-2.5 px-3 rounded-xl border border-slate-700 bg-slate-900 text-slate-300 font-semibold cursor-pointer';
+      } else {
+        ethBtn.className = 'py-2.5 px-3 rounded-xl border border-indigo-500 bg-indigo-500/20 text-indigo-200 font-bold cursor-pointer';
+        btcBtn.className = 'py-2.5 px-3 rounded-xl border border-slate-700 bg-slate-900 text-slate-300 font-semibold cursor-pointer';
+      }
+    }
+
+    function createPermanentTxId() {
+      const rand = Math.floor(10000000 + Math.random() * 90000000);
+      return `GM-TX-${rand}`;
+    }
+
+    function confirmMyDeposit() {
+      const fileInput = document.getElementById('deposit-screenshot-input');
+      const proofName = fileInput.files && fileInput.files.length > 0
+        ? fileInput.files[0].name
+        : 'payment-proof-verified.png';
+      const tierKey = document.getElementById('deposit-tier-select').value;
+      const tier = TIERS[tierKey] || TIERS.starter;
+      const usdAmount = parseFloat(document.getElementById('deposit-amount-input').value);
+      const txId = createPermanentTxId();
+
+      recordedDeposits.unshift({
+        txId,
+        tierName: tier.name,
+        usdAmount,
+        asset: selectedSentAsset,
+        fileName: proofName,
+        status: 'Deposit Pending',
+        createdAt: new Date().toLocaleTimeString()
+      });
+
+      fileInput.value = '';
+      closeDepositModal();
+      dismissDepositRequiredNotice();
+      renderDepositsList();
+      updateBalanceAndWithdrawUI();
+
+      document.getElementById('banner-tx-id').textContent = txId;
+      document.getElementById('one-hour-notice-banner').classList.remove('hidden');
+      if (window.lucide) lucide.createIcons();
+      showToast(`Deposit Pending • Permanent ID: ${txId}`);
+    }
+
+    function dismissOneHourNotice() {
+      document.getElementById('one-hour-notice-banner').classList.add('hidden');
+    }
+
+    function renderDepositsList() {
+      const box = document.getElementById('user-deposits-list');
+      if (!box) return;
+      if (recordedDeposits.length === 0) {
+        box.innerHTML = '<p class="text-slate-400">No deposits recorded yet in this session. Start a deposit to generate a permanent transaction ID.</p>';
+        return;
+      }
+      box.innerHTML = recordedDeposits.map(d => `
+        <div class="p-4 rounded-xl bg-slate-900 border border-amber-500/25 flex flex-wrap items-center justify-between gap-3">
+          <div class="space-y-1">
+            <div class="flex items-center gap-2">
+              <span class="font-mono font-bold text-amber-300">${d.txId}</span>
+              <span class="px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-300 font-semibold text-[11px]">${d.status}</span>
+            </div>
+            <div class="text-slate-200 font-semibold">${d.tierName} • ${formatMoney(d.usdAmount)} via ${d.asset}</div>
+            <div class="text-[11px] text-slate-400">Proof: ${d.fileName} • Recorded at ${d.createdAt} • Wait 1 hour for confirmation</div>
+          </div>
+          <button type="button" onclick="copyText('${d.txId}', 'Transaction ID copied')" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-300 font-semibold cursor-pointer">Copy ID</button>
+        </div>
+      `).join('');
+    }
+
+    function getAccountTotalsUsd() {
+      const totalDepositedUsd = recordedDeposits.reduce((sum, d) => sum + Number(d.usdAmount || 0), 0);
+      const grossProfitUsd = recordedDeposits.reduce((sum, d) => {
+        const tierKey = Object.keys(TIERS).find(k => TIERS[k].name === d.tierName) || 'starter';
+        const rate = (TIERS[tierKey] && TIERS[tierKey].rate) || 0.14;
+        return sum + Number(d.usdAmount || 0) * rate;
+      }, 0);
+      const totalWithdrawnUsd = recordedWithdrawals.reduce((sum, w) => sum + Number(w.amountUsd || 0), 0);
+      const availableProfitUsd = Math.max(0, grossProfitUsd - totalWithdrawnUsd);
+      return { totalDepositedUsd, availableProfitUsd, totalWithdrawnUsd };
+    }
+
+    function updateBalanceAndWithdrawUI() {
+      const hasDeposit = recordedDeposits.length > 0;
+      const badge = document.getElementById('balance-access-badge');
+      const lockedPanel = document.getElementById('balance-locked-panel');
+      const unlockedPanel = document.getElementById('balance-unlocked-panel');
+
+      if (!hasDeposit) {
+        if (badge) {
+          badge.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold bg-rose-500/15 text-rose-300 border border-rose-500/35';
+          badge.innerHTML = '<i data-lucide="lock" class="w-3.5 h-3.5"></i><span>Locked Until Deposit</span>';
+        }
+        if (lockedPanel) lockedPanel.classList.remove('hidden');
+        if (unlockedPanel) unlockedPanel.classList.add('hidden');
+        if (window.lucide) lucide.createIcons();
+        return;
+      }
+
+      const { totalDepositedUsd, availableProfitUsd, totalWithdrawnUsd } = getAccountTotalsUsd();
+      if (badge) {
+        badge.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/35';
+        badge.innerHTML = '<i data-lucide="unlock" class="w-3.5 h-3.5"></i><span>Unlocked</span>';
+      }
+      if (lockedPanel) lockedPanel.classList.add('hidden');
+      if (unlockedPanel) unlockedPanel.classList.remove('hidden');
+
+      const depEl = document.getElementById('user-deposited-balance');
+      const profEl = document.getElementById('user-available-profit');
+      const withEl = document.getElementById('user-withdrawn-profit');
+      const countEl = document.getElementById('user-withdrawal-count');
+      const amtInput = document.getElementById('withdraw-amount-input');
+
+      if (depEl) depEl.textContent = formatMoney(totalDepositedUsd);
+      if (profEl) profEl.textContent = formatMoney(availableProfitUsd);
+      if (withEl) withEl.textContent = formatMoney(totalWithdrawnUsd);
+      if (countEl) countEl.textContent = `${recordedWithdrawals.length} withdrawal${recordedWithdrawals.length === 1 ? '' : 's'} recorded`;
+      if (amtInput) {
+        amtInput.max = availableProfitUsd.toFixed(2);
+        if (!amtInput.value && availableProfitUsd > 0) {
+          amtInput.value = availableProfitUsd.toFixed(2);
+        }
+      }
+
+      renderWithdrawalsList();
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function renderWithdrawalsList() {
+      const box = document.getElementById('user-withdrawals-list');
+      if (!box) return;
+      if (recordedWithdrawals.length === 0) {
+        box.innerHTML = '';
+        return;
+      }
+      box.innerHTML = recordedWithdrawals.map(w => `
+        <div class="p-3.5 rounded-xl bg-slate-950 border border-slate-800 flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="font-mono font-bold text-emerald-300">${w.id}</span>
+            <span class="text-slate-200 font-semibold ml-2">${formatMoney(w.amountUsd)} (${w.asset})</span>
+            <span class="text-slate-400 block text-[11px] break-all">To: ${w.address} • ${w.createdAt}</span>
+          </div>
+          <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 font-semibold text-[11px]">Recorded</span>
+        </div>
+      `).join('');
+    }
+
+    function handleWithdrawProfitSubmit(e) {
+      e.preventDefault();
+      if (recordedDeposits.length === 0) {
+        openDepositRequiredNotice();
+        return;
+      }
+      const { availableProfitUsd } = getAccountTotalsUsd();
+      const amountUsd = parseFloat(document.getElementById('withdraw-amount-input').value);
+      const asset = document.getElementById('withdraw-asset-select').value;
+      const address = document.getElementById('withdraw-address-input').value.trim();
+
+      if (isNaN(amountUsd) || amountUsd <= 0) {
+        showToast('Enter a valid profit withdrawal amount.');
+        return;
+      }
+      if (amountUsd > availableProfitUsd + 1e-6) {
+        showToast(`Amount exceeds available profit (${formatMoney(availableProfitUsd)}).`);
+        return;
+      }
+      if (!address) {
+        showToast('Enter a destination wallet address.');
+        return;
+      }
+
+      const id = `GM-WD-${Math.floor(10000000 + Math.random() * 90000000)}`;
+      recordedWithdrawals.unshift({
+        id,
+        amountUsd,
+        asset,
+        address,
+        createdAt: new Date().toLocaleTimeString()
+      });
+
+      document.getElementById('withdraw-amount-input').value = '';
+      document.getElementById('withdraw-address-input').value = '';
+      updateBalanceAndWithdrawUI();
+      showToast(`Profit withdrawal recorded • ID: ${id}`);
+    }
+
+    function selectSimTier(tierKey) {
+      currentSimTier = tierKey;
+      document.querySelectorAll('.sim-tier-btn').forEach(btn => {
+        btn.className = 'sim-tier-btn py-2.5 px-3 rounded-xl border border-slate-800 bg-slate-900 text-slate-300 font-semibold cursor-pointer';
+      });
+      const activeBtn = document.getElementById(`sim-btn-${tierKey}`);
+      if (activeBtn) activeBtn.className = 'sim-tier-btn py-2.5 px-3 rounded-xl border border-amber-500 bg-amber-500/20 text-amber-200 font-bold cursor-pointer';
+      updateSimulator();
+    }
+
+    function updateSimulator() {
+      const slider = document.getElementById('sim-principal-slider');
+      if (!slider) return;
+      const tier = TIERS[currentSimTier] || TIERS.starter;
+      let principalUsd = parseFloat(slider.value);
+      if (principalUsd < tier.min) {
+        principalUsd = tier.min;
+        slider.value = tier.min;
+      }
+      const profitUsd = principalUsd * tier.rate;
+      const totalUsd = principalUsd + profitUsd;
+      document.getElementById('sim-principal-display').textContent = formatMoney(principalUsd);
+      document.getElementById('sim-profit-display').textContent = `+${formatMoney(profitUsd)}`;
+      document.getElementById('sim-total-display').textContent = formatMoney(totalUsd);
+      document.getElementById('sim-days-display').textContent = `${tier.days} Days`;
+    }
+
+    function triggerFiveMinutePayoutPopup() {
+      const name = INVESTOR_NAMES[Math.floor(Math.random() * INVESTOR_NAMES.length)];
+      const tierKeys = Object.keys(TIERS);
+      const tier = TIERS[tierKeys[Math.floor(Math.random() * tierKeys.length)]];
+      const payoutUsd = Math.round(tier.min * (1 + tier.rate));
+      const asset = Math.random() > 0.5 ? 'BTC' : 'ETH';
+
+      document.getElementById('payout-investor-name').textContent = name;
+      document.getElementById('payout-amount').textContent = formatMoney(payoutUsd);
+      document.getElementById('payout-tier-name').textContent = tier.name;
+      document.getElementById('payout-asset').textContent = asset;
+      document.getElementById('payout-popup-card').classList.remove('hidden');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function dismissPayoutPopup() {
+      document.getElementById('payout-popup-card').classList.add('hidden');
+    }
+
+    function pushTwoHourInboxReminder() {
+      const now = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+      inboxMessages.unshift({
+        time: now,
+        title: 'Purpose & Open Access Reminder',
+        body: 'You are on The Gold Mine Program Hub to explore and participate in mining tiers starting from $60 using BTC or ETH. This site has no age restrictions.'
+      });
+      renderInbox();
+    }
+
+    function renderInbox() {
+      const list = document.getElementById('inbox-messages-list');
+      if (!list) return;
+      list.innerHTML = inboxMessages.map(m => `
+        <div class="p-3.5 rounded-xl bg-slate-900 border border-amber-500/25 space-y-1">
+          <div class="flex justify-between items-center text-[11px] text-amber-300 font-bold">
+            <span>${m.title}</span>
+            <span class="text-slate-400 font-normal">${m.time}</span>
+          </div>
+          <p class="text-slate-200 leading-relaxed">${m.body}</p>
+        </div>
+      `).join('');
+    }
+
+    function openInboxModal() {
+      document.getElementById('inbox-modal').classList.remove('hidden');
+      document.getElementById('inbox-unread-badge').textContent = '0';
+    }
+
+    function closeInboxModal() {
+      document.getElementById('inbox-modal').classList.add('hidden');
+    }
+
+    function generateAssistantReply(promptText) {
+      const q = promptText.toLowerCase();
+      if (q.includes('trust wallet') || q.includes('buy') || q.includes('btc') || q.includes('eth')) {
+        return 'To get started with BTC or ETH: 1) Download Trust Wallet (or another established self-custody wallet) from your official device app store and safely back up your recovery phrase offline. 2) Purchase BTC or ETH using a supported payment method inside the wallet or via a regulated exchange. 3) Send at least $60 worth to the deposit address shown in the deposit window, upload your payment screenshot, select BTC or ETH, and tap Confirm My Deposit to receive your permanent transaction ID.';
+      }
+      if (q.includes('1-hour') || q.includes('1 hour') || q.includes('id') || q.includes('pending')) {
+        return 'Once you tap Confirm My Deposit, the platform assigns a permanent transaction ID (such as GM-TX-...) and sets your deposit to Deposit Pending. A cancellable notice informs you to wait 1 hour for deposit confirmation.';
+      }
+      if (q.includes('60') || q.includes('minimum')) {
+        return `The minimum starting entry on The Gold Mine Program Hub is ${formatMoney(60)} on the Starter Pan Pool tier, payable in BTC or ETH.`;
+      }
+      return 'You can explore the four mining tiers starting at $60, use the Yield Simulator to estimate cycle returns, check your Inbox for 2-hour purpose and open-access reminders, or ask how to set up a crypto wallet and fund with BTC or ETH.';
+    }
+
+    function sendQuickPrompt(text) {
+      const input = document.getElementById('ai-chat-input');
+      input.value = text;
+      handleAiChatSubmit(new Event('submit'));
+    }
+
+    function handleAiChatSubmit(e) {
+      e.preventDefault();
+      const input = document.getElementById('ai-chat-input');
+      const userMsg = input.value.trim();
+      if (!userMsg) return;
+
+      const chatBox = document.getElementById('ai-chat-messages');
+      chatBox.innerHTML += `
+        <div class="p-3 rounded-xl bg-slate-800/90 text-white ml-auto max-w-[85%]">
+          <span class="block text-[10px] text-slate-400 mb-0.5">You</span>
+          ${userMsg.replace(/</g, '&lt;')}
+        </div>
+      `;
+      input.value = '';
+
+      const reply = generateAssistantReply(userMsg);
+      chatBox.innerHTML += `
+        <div class="p-3.5 rounded-xl bg-amber-500/10 border border-amber-500/25 text-slate-100 max-w-[90%] leading-relaxed">
+          <strong class="text-amber-300 block mb-1">Gold Mine AI Assistant</strong>
+          ${reply}
+        </div>
+      `;
+      chatBox.scrollTop = chatBox.scrollHeight;
+    }
+
+    function handleBalanceOrWithdrawClick(mode) {
+      if (recordedDeposits.length === 0) {
+        const titleEl = document.getElementById('popup-locked-title');
+        const msgEl = document.getElementById('popup-locked-message');
+        const actionLabel = mode === 'withdraw' ? 'Withdrawal' : 'Balance';
+        if (titleEl) titleEl.textContent = `${actionLabel} Locked Until First Deposit`;
+        if (msgEl) {
+          msgEl.innerHTML = `You must complete and record your <strong>first deposit</strong> before <strong>${actionLabel}</strong> becomes accessible. Start with at least <strong class="text-amber-300">${formatMoney(60)}</strong> in BTC or ETH.`;
+        }
+        openDepositRequiredNotice();
+        const modal = document.getElementById('locked-feature-popup-modal');
+        if (modal) {
+          modal.classList.remove('hidden');
+          if (window.lucide) lucide.createIcons();
+        }
+        return;
+      }
+
+      const section = document.getElementById('account-balance-section');
+      if (section) {
+        section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+      if (mode === 'withdraw') {
+        setTimeout(() => {
+          document.getElementById('withdraw-amount-input')?.focus();
+        }, 350);
+      }
+    }
+
+    function closeLockedFeaturePopup() {
+      document.getElementById('locked-feature-popup-modal')?.classList.add('hidden');
+    }
+
+    initCurrencySelect();
+    setCurrency('USD');
+    updateBalanceAndWithdrawUI();
+    pushTwoHourInboxReminder();
+    triggerFiveMinutePayoutPopup();
+
+    // Every 5 minutes (300,000 ms) payout notification popup
+    setInterval(triggerFiveMinutePayoutPopup, 5 * 60 * 1000);
+
+    // Every 2 hours (7,200,000 ms) inbox reminder
+    setInterval(() => {
+      pushTwoHourInboxReminder();
+      const badge = document.getElementById('inbox-unread-badge');
+      badge.textContent = String((parseInt(badge.textContent || '0', 10) || 0) + 1);
+    }, 2 * 60 * 60 * 1000);
+
+    if (window.lucide) lucide.createIcons();
+  </script>
+</body>
+</html>
